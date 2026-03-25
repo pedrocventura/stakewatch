@@ -1,0 +1,23 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'indexer'
+    static_configs:
+      - targets: ['indexer:8080']
+    metrics_path: /metrics
+
+  - job_name: 'aggregator'
+    static_configs:
+      - targets: ['aggregator:8080']
+    metrics_path: /metrics
+
+  - job_name: 'tracker'
+    static_configs:
+      - targets: ['tracker:8081']
+    metrics_path: /metrics
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres_exporter:9187']

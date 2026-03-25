@@ -1,0 +1,94 @@
+{
+  "id": null,
+  "uid": "defi-protocols",
+  "title": "DeFi Yield Overview",
+  "tags": ["defi", "protocols"],
+  "timezone": "browser",
+  "refresh": "1m",
+  "time": { "from": "now-7d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Ether.fi APY",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 8, "x": 0, "y": 0 },
+      "targets": [{ "expr": "defi_aggregator_apy_current{protocol=\"etherfi\"}", "legendFormat": "Ether.fi" }],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "#00ff87", "value": null }]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Lido APY",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 0 },
+      "targets": [{ "expr": "defi_aggregator_apy_current{protocol=\"lido\"}", "legendFormat": "Lido" }],
+      "fieldConfig": { "defaults": { "unit": "percent" } }
+    },
+    {
+      "id": 3,
+      "title": "Rocket Pool APY",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 8, "x": 16, "y": 0 },
+      "targets": [{ "expr": "defi_aggregator_apy_current{protocol=\"rocketpool\"}", "legendFormat": "Rocket Pool" }],
+      "fieldConfig": { "defaults": { "unit": "percent" } }
+    },
+    {
+      "id": 4,
+      "title": "Current APY Comparison",
+      "type": "barchart",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [{ "expr": "defi_aggregator_apy_current", "legendFormat": "{{protocol}}" }],
+      "fieldConfig": { "defaults": { "unit": "percent" } }
+    },
+    {
+      "id": 5,
+      "title": "APY History",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [{ "expr": "defi_aggregator_apy_current", "legendFormat": "{{protocol}}" }],
+      "fieldConfig": { "defaults": { "unit": "percent" } }
+    },
+    {
+      "id": 6,
+      "title": "Fetch Latency p95",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 16, "x": 0, "y": 12 },
+      "targets": [{
+        "expr": "histogram_quantile(0.95, rate(defi_aggregator_fetch_duration_seconds_bucket[5m]))",
+        "legendFormat": "{{protocol}} p95"
+      }],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "id": 7,
+      "title": "Cache Hit Rate",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 12 },
+      "targets": [{
+        "expr": "rate(defi_aggregator_cache_hits_total[5m]) / (rate(defi_aggregator_cache_hits_total[5m]) + rate(defi_aggregator_cache_misses_total[5m]))",
+        "legendFormat": "Hit Rate"
+      }],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red",    "value": null },
+              { "color": "yellow", "value": 0.5 },
+              { "color": "green",  "value": 0.8 }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "schemaVersion": 39
+}
